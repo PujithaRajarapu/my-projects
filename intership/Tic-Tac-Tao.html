@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tic-Tac-Toe — Responsive</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#06b6d4;
+      --muted:#94a3b8;
+      --win:#10b981;
+      --lose:#ef4444;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --shadow: 0 6px 20px rgba(2,6,23,0.6);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{
+      height:100%;
+      margin:0;
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(6,182,212,0.06), transparent 6%),
+        linear-gradient(180deg, rgba(255,255,255,0.02), transparent 20%),
+        var(--bg);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .app {
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+    }
+
+    .card {
+      width: min(720px, 96vw);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+      border: 1px solid rgba(255,255,255,0.03);
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:18px;
+      align-items:start;
+    }
+
+    /* make card single column on small screens */
+    @media (max-width:720px){
+      .card{ grid-template-columns: 1fr; padding:14px; gap:12px;}
+    }
+
+    .left {
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    .header {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .title {
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+
+    .logo {
+      width:46px;
+      height:46px;
+      border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),#7c3aed);
+      display:grid;
+      place-items:center;
+      font-weight:700;
+      font-size:18px;
+      color:#001;
+      box-shadow: 0 6px 16px rgba(6,22,33,0.45);
+    }
+
+    h1 {
+      margin:0;
+      font-size:18px;
+      letter-spacing:0.2px;
+    }
+    p.lead { margin:0; color:var(--muted); font-size:13px; }
+
+    .board-wrap{
+      background:var(--glass);
+      border-radius:12px;
+      padding:14px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .board {
+      width: min(88vw,480px);
+      height: min(88vw,480px);
+      max-width:460px;
+      max-height:460px;
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      grid-template-rows: repeat(3,1fr);
+      gap:10px;
+      touch-action: manipulation;
+    }
+
+    .cell{
+      background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+      border-radius:10px;
+      display:grid;
+      place-items:center;
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight:800;
+      cursor:pointer;
+      user-select:none;
+      transition: transform 120ms ease, box-shadow 120ms ease;
+      -webkit-tap-highlight-color: transparent;
+      border: 1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 4px 8px rgba(2,6,23,0.35) inset;
+    }
+
+    .cell:active{ transform: scale(0.98); }
+
+    .cell.disabled{ cursor:default; opacity:0.95; }
+
+    .cell.x { color: #f97316; /* orange */ }
+    .cell.o { color: #06b6d4; /* cyan */ }
+
+    .cell.win {
+      box-shadow: 0 8px 30px rgba(16,185,129,0.15), 0 3px 12px rgba(16,185,129,0.08);
+      transform: scale(1.03);
+    }
+
+    .right {
+      padding:10px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      align-items:stretch;
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.015));
+      border-radius:10px;
+      padding:12px;
+      border: 1px solid rgba(255,255,255,0.02);
+    }
+
+    .status {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      justify-content:space-between;
+    }
+
+    .turn {
+      display:flex;
+      gap:8px;
+      align-items:center;
+      font-weight:600;
+    }
+
+    .badge {
+      padding:6px 8px;
+      border-radius:8px;
+      background:rgba(255,255,255,0.03);
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .scores {
+      display:flex;
+      gap:8px;
+      margin-top:8px;
+    }
+
+    .score-item{
+      flex:1;
+      background:rgba(255,255,255,0.02);
+      border-radius:8px;
+      padding:10px;
+      text-align:center;
+    }
+    .score-item strong{ display:block; font-size:20px; }
+    .controls{
+      margin-top:12px;
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    button.btn{
+      border:0;
+      padding:10px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:700;
+      letter-spacing:0.2px;
+      background:var(--accent);
+      color:#001;
+      box-shadow: 0 8px 18px rgba(6,182,212,0.12);
+      transition: transform 120ms ease, opacity 120ms;
+    }
+    button.btn.secondary{
+      background:transparent;
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    button.btn:active{ transform: translateY(2px); }
+
+    .msg {
+      margin-top:10px;
+      font-weight:700;
+      color:var(--muted);
+    }
+
+    .footer {
+      margin-top:8px;
+      font-size:12px;
+      color:var(--muted);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px;
+    }
+
+    /* small adjustments for very small devices */
+    @media (max-width:360px){
+      .logo{width:40px;height:40px;font-size:16px;border-radius:8px;}
+      .board{gap:8px}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card" role="application" aria-label="Tic Tac Toe game">
+      <div class="left">
+        <div class="header">
+          <div class="title">
+            <div class="logo" aria-hidden="true">TTT</div>
+            <div>
+              <h1>Tic-Tac-Toe</h1>
+              <p class="lead">Play locally — tap to place X or O. First to 3 in a row wins.</p>
+            </div>
+          </div>
+
+          <div class="badge" id="turnBadge" aria-live="polite">Turn: <strong id="currentTurnText">X</strong></div>
+        </div>
+
+        <div class="board-wrap panel" aria-hidden="false">
+          <div class="board" id="board" role="grid" aria-label="Tic tac toe board">
+            <!-- 9 cells generated by JS for accessibility -->
+          </div>
+        </div>
+
+        <div class="footer">
+          <div style="color:var(--muted)">Two-player • No network</div>
+          <div style="color:var(--muted); font-size:12px">Tap a cell to play</div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="panel status" aria-hidden="false">
+          <div>
+            <div style="font-size:13px; color:var(--muted)">Current</div>
+            <div class="turn" aria-hidden="false">
+              <div id="turnIcon" style="width:36px;height:36px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,0.02);font-weight:800;">
+                X
+              </div>
+              <div style="font-weight:800; font-size:16px">Player <span id="turnLabel">1</span></div>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:13px;color:var(--muted)">Status</div>
+            <div class="badge" id="statusText">Playing</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div style="font-size:13px;color:var(--muted)">Scores</div>
+          <div class="scores">
+            <div class="score-item" aria-live="polite">
+              <div style="color:var(--muted)">X</div>
+              <strong id="scoreX">0</strong>
+            </div>
+            <div class="score-item" aria-live="polite">
+              <div style="color:var(--muted)">Draws</div>
+              <strong id="scoreDraw">0</strong>
+            </div>
+            <div class="score-item" aria-live="polite">
+              <div style="color:var(--muted)">O</div>
+              <strong id="scoreO">0</strong>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="btn" id="restartBtn" title="Restart round">Restart</button>
+            <button class="btn secondary" id="resetScoresBtn" title="Reset all scores">Reset Scores</button>
+          </div>
+
+          <div class="msg" id="message" aria-live="polite">Good luck!</div>
+        </div>
+
+        <div style="height:8px"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tic-Tac-Toe logic
+    (function(){
+      const boardEl = document.getElementById('board');
+      const currentTurnText = document.getElementById('currentTurnText');
+      const turnIcon = document.getElementById('turnIcon');
+      const turnLabel = document.getElementById('turnLabel');
+      const statusText = document.getElementById('statusText');
+      const messageEl = document.getElementById('message');
+      const restartBtn = document.getElementById('restartBtn');
+      const resetScoresBtn = document.getElementById('resetScoresBtn');
+      const scoreXEl = document.getElementById('scoreX');
+      const scoreOEl = document.getElementById('scoreO');
+      const scoreDrawEl = document.getElementById('scoreDraw');
+
+      let board = Array(9).fill(null); // null | 'X' | 'O'
+      const WIN_COMBOS = [
+        [0,1,2], [3,4,5], [6,7,8], // rows
+        [0,3,6], [1,4,7], [2,5,8], // cols
+        [0,4,8], [2,4,6]           // diagonals
+      ];
+
+      let current = 'X';
+      let playing = true;
+      let scores = { X:0, O:0, D:0 };
+
+      // initialize board cells (for accessibility too)
+      function createCells(){
+        boardEl.innerHTML = '';
+        for(let i=0;i<9;i++){
+          const btn = document.createElement('button');
+          btn.className = 'cell';
+          btn.setAttribute('role','gridcell');
+          btn.setAttribute('aria-label', `Cell ${i+1}`);
+          btn.setAttribute('data-index', i);
+          btn.addEventListener('click', onCellClick, {passive:true});
+          btn.addEventListener('touchstart', ()=>{}, {passive:true}); // improve touch responsiveness
+          boardEl.appendChild(btn);
+        }
+      }
+
+      function updateUI(){
+        // update cells
+        const cells = boardEl.querySelectorAll('.cell');
+        cells.forEach((cell, idx) => {
+          const v = board[idx];
+          cell.classList.remove('x','o','win','disabled');
+          cell.textContent = v ? v : '';
+          if(v) cell.classList.add(v.toLowerCase());
+          if(!playing) cell.classList.add('disabled');
+        });
+
+        // turn display
+        currentTurnText.textContent = current;
+        turnIcon.textContent = current;
+        turnIcon.className = '';
+        turnIcon.style.color = current === 'X' ? '#f97316' : '#0369a1';
+        turnLabel.textContent = current === 'X' ? '1' : '2';
+
+        // status text
+        statusText.textContent = playing ? 'Playing' : 'Finished';
+        scoreXEl.textContent = scores.X;
+        scoreOEl.textContent = scores.O;
+        scoreDrawEl.textContent = scores.D;
+      }
+
+      function onCellClick(e){
+        if(!playing) return;
+        const idx = Number(e.currentTarget.dataset.index);
+        if(board[idx]) return; // already filled
+
+        board[idx] = current;
+        const winnerInfo = checkWinner(board);
+        if(winnerInfo){
+          playing = false;
+          const { winner, combo } = winnerInfo;
+          if(winner === 'D'){ // draw
+            messageEl.textContent = "It's a draw!";
+            scores.D += 1;
+          } else {
+            messageEl.textContent = `${winner} wins!`;
+            scores[winner] += 1;
+            // highlight winning cells
+            combo.forEach(i => {
+              const cell = boardEl.querySelector(`[data-index='${i}']`);
+              if(cell) cell.classList.add('win');
+            });
+          }
+        } else {
+          // continue
+          current = current === 'X' ? 'O' : 'X';
+          messageEl.textContent = `Turn: ${current}`;
+        }
+
+        updateUI();
+      }
+
+      function checkWinner(bd){
+        // check combos
+        for(const combo of WIN_COMBOS){
+          const [a,b,c] = combo;
+          if(bd[a] && bd[a] === bd[b] && bd[a] === bd[c]){
+            return { winner: bd[a], combo };
+          }
+        }
+        // check draw
+        if(bd.every(Boolean)){
+          return { winner: 'D', combo: [] };
+        }
+        return null;
+      }
+
+      function restartRound(){
+        board = Array(9).fill(null);
+        playing = true;
+        // start next round with the last round loser (or X if first)
+        // simple approach: alternate starting player
+        current = (scores.X + scores.O + scores.D) % 2 === 0 ? 'X' : 'O';
+        messageEl.textContent = 'New round — good luck!';
+        // remove any win classes
+        const cells = boardEl.querySelectorAll('.cell');
+        cells.forEach(c => c.classList.remove('win'));
+        updateUI();
+      }
+
+      function resetScores(){
+        scores = { X:0, O:0, D:0 };
+        restartRound();
+        messageEl.textContent = 'Scores reset.';
+      }
+
+      // keyboard shortcuts for desktop
+      function onKey(e){
+        if(e.key === 'r' || e.key === 'R') restartRound();
+        if(e.key === '0') resetScores();
+      }
+
+      // init
+      createCells();
+      updateUI();
+
+      restartBtn.addEventListener('click', restartRound);
+      resetScoresBtn.addEventListener('click', resetScores);
+      window.addEventListener('keydown', onKey);
+
+      // expose for debugging in devtools if needed
+      window.__tictactoe = {
+        restart: restartRound,
+        resetScores,
+        state: () => ({ board: [...board], current, playing, scores })
+      };
+
+    })();
+  </script>
+</body>
+</html>

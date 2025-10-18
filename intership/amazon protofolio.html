@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Clone - Portfolio Project</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --amazon-orange: #ff9900;
+            --amazon-dark: #131921;
+            --amazon-blue: #146eb4;
+            --amazon-light: #f0f2f2;
+            --amazon-gray: #eaeded;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--amazon-dark), #232f3e);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 28px;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo i {
+            color: var(--amazon-orange);
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--amazon-orange);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1607082350899-7e105aa886ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--amazon-orange);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #e68900;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Project Showcase */
+        .project-showcase {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: var(--amazon-dark);
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--amazon-orange);
+            margin: 15px auto;
+        }
+
+        .showcase-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .showcase-image {
+            flex: 1;
+            min-width: 300px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .showcase-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .showcase-image:hover img {
+            transform: scale(1.03);
+        }
+
+        .showcase-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .showcase-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--amazon-dark);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature {
+            background-color: var(--amazon-light);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature i {
+            font-size: 2rem;
+            color: var(--amazon-blue);
+            margin-bottom: 15px;
+        }
+
+        /* Code Preview */
+        .code-preview {
+            padding: 80px 0;
+            background-color: var(--amazon-gray);
+        }
+
+        .code-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .code-tab {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .code-tab.active {
+            color: var(--amazon-blue);
+            border-bottom: 3px solid var(--amazon-blue);
+        }
+
+        .code-content {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            border-radius: 8px;
+            padding: 25px;
+            overflow-x: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        pre {
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            line-height: 1.5;
+        }
+
+        /* Technologies */
+        .technologies {
+            padding: 80px 0;
+            background-color: white;
+            text-align: center;
+        }
+
+        .tech-icons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .tech-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s;
+        }
+
+        .tech-icon:hover {
+            transform: translateY(-10px);
+        }
+
+        .tech-icon i {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+
+        .tech-icon .fa-html5 {
+            color: #e34f26;
+        }
+
+        .tech-icon .fa-css3-alt {
+            color: #1572b6;
+        }
+
+        .tech-icon .fa-js {
+            color: #f7df1e;
+        }
+
+        .tech-icon span {
+            font-weight: 600;
+            color: var(--amazon-dark);
+        }
+
+        /* Project Links */
+        .project-links {
+            padding: 80px 0;
+            background-color: var(--amazon-dark);
+            color: white;
+            text-align: center;
+        }
+
+        .project-links .section-title {
+            color: white;
+        }
+
+        .project-links .section-title:after {
+            background-color: var(--amazon-orange);
+        }
+
+        .links-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .project-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 8px;
+            width: 250px;
+            transition: all 0.3s;
+        }
+
+        .project-link:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .project-link i {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--amazon-orange);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #232f3e;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--amazon-orange);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .showcase-container {
+                flex-direction: column;
+            }
+            
+            .tech-icons {
+                gap: 20px;
+            }
+            
+            .tech-icon i {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fab fa-amazon"></i>
+                    <span>Amazon Clone</span>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#code">Code</a></li>
+                        <li><a href="#technologies">Technologies</a></li>
+                        <li><a href="#links">Links</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Amazon Web Interface Clone</h1>
+            <p>A responsive, feature-rich frontend clone of Amazon's e-commerce platform built with pure HTML, CSS, and JavaScript.</p>
+            <a href="#overview" class="btn">View Project</a>
+        </div>
+    </section>
+
+    <!-- Project Showcase -->
+    <section class="project-showcase" id="overview">
+        <div class="container">
+            <h2 class="section-title">Project Overview</h2>
+            <div class="showcase-container">
+                <div class="showcase-image">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Amazon Clone Preview">
+                </div>
+                <div class="showcase-content">
+                    <h3>Modern E-commerce Interface</h3>
+                    <p>This project is a fully responsive clone of Amazon's web interface, meticulously crafted to replicate the look and feel of the original site while implementing core functionality using vanilla web technologies.</p>
+                    <p>The interface includes a navigation header with search functionality, product listings with interactive elements, and a comprehensive footer - all styled to match Amazon's distinctive design language.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h4>Responsive Design</h4>
+                            <p>Adapts seamlessly to all screen sizes from mobile to desktop.</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-shopping-cart"></i>
+                            <h4>Interactive Cart</h4>
+                            <p>Add items to cart with visual feedback and counter updates.</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-search"></i>
+                            <h4>Search Functionality</h4>
+                            <p>Fully functional search bar with category filtering.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Code Preview -->
+    <section class="code-preview" id="code">
+        <div class="container">
+            <h2 class="section-title">Code Implementation</h2>
+            <div class="code-tabs">
+                <button class="code-tab active">HTML Structure</button>
+                <button class="code-tab">CSS Styling</button>
+                <button class="code-tab">JavaScript</button>
+            </div>
+            <div class="code-content">
+                <pre><code>
+// HTML Structure Example
+&lt;header&gt;
+    &lt;div class="navbar"&gt;
+        &lt;div class="nav-logo"&gt;
+            &lt;a href="#" class="logo"&gt;&lt;i class="fab fa-amazon"&gt;&lt;/i&gt;amazon&lt;/a&gt;
+        &lt;/div&gt;
+        &lt;div class="search-bar"&gt;
+            &lt;select class="search-select"&gt;
+                &lt;option&gt;All&lt;/option&gt;
+                &lt;option&gt;Electronics&lt;/option&gt;
+            &lt;/select&gt;
+            &lt;input type="text" class="search-input" placeholder="Search Amazon"&gt;
+            &lt;button class="search-button"&gt;
+                &lt;i class="fas fa-search"&gt;&lt;/i&gt;
+            &lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class="nav-right"&gt;
+            &lt;div class="nav-item cart"&gt;
+                &lt;a href="#"&gt;
+                    &lt;span class="nav-line1 cart-count"&gt;0&lt;/span&gt;
+                    &lt;span class="nav-line2"&gt;Cart&lt;/span&gt;
+                &lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/header&gt;
+
+// CSS Styling Example
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    background-color: #131921;
+    color: white;
+    padding: 10px 20px;
+}
+
+.search-bar {
+    display: flex;
+    flex: 1;
+    max-width: 800px;
+    margin: 0 10px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    font-size: 15px;
+}
+
+// JavaScript Example
+let cartCount = 0;
+const cartButtons = document.querySelectorAll('.add-to-cart');
+
+cartButtons.forEach(button => {
+    button.addEventListener('click', function() {
+        cartCount++;
+        document.querySelector('.cart-count').textContent = cartCount;
+        this.textContent = 'Added!';
+        setTimeout(() => {
+            this.textContent = 'Add to Cart';
+        }, 1000);
+    });
+});
+                </code></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technologies -->
+    <section class="technologies" id="technologies">
+        <div class="container">
+            <h2 class="section-title">Technologies Used</h2>
+            <div class="tech-icons">
+                <div class="tech-icon">
+                    <i class="fab fa-html5"></i>
+                    <span>HTML5</span>
+                </div>
+                <div class="tech-icon">
+                    <i class="fab fa-css3-alt"></i>
+                    <span>CSS3</span>
+                </div>
+                <div class="tech-icon">
+                    <i class="fab fa-js"></i>
+                    <span>JavaScript</span>
+                </div>
+                <div class="tech-icon">
+                    <i class="fab fa-font-awesome"></i>
+                    <span>Font Awesome</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Links -->
+    <section class="project-links" id="links">
+        <div class="container">
+            <h2 class="section-title">Project Links</h2>
+            <div class="links-container">
+                <div class="project-link">
+                    <i class="fas fa-external-link-alt"></i>
+                    <h3>Live Demo</h3>
+                    <p>View the project in action</p>
+                    <a href="#" class="btn" style="margin-top: 15px;">Open Demo</a>
+                </div>
+                <div class="project-link">
+                    <i class="fab fa-github"></i>
+                    <h3>Source Code</h3>
+                    <p>Explore the code on GitHub</p>
+                    <a href="#" class="btn" style="margin-top: 15px;">View Code</a>
+                </div>
+                <div class="project-link">
+                    <i class="fas fa-download"></i>
+                    <h3>Download</h3>
+                    <p>Get the complete project files</p>
+                    <a href="#" class="btn" style="margin-top: 15px;">Download</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>Amazon Clone Portfolio Project &copy; 2023</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fas fa-envelope"></i></a>
+                </div>
+                <p>This is a demonstration project and is not affiliated with Amazon.com, Inc.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple tab functionality for code preview
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.code-tab');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs
+                    tabs.forEach(t => t.classList.remove('active'));
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                });
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

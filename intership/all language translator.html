@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Translator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #6b8cbc;
+            --accent-color: #ff6b6b;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .card-header {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-bottom: none;
+            padding: 20px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 50px;
+            padding: 10px 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-control, .form-select {
+            border-radius: 10px;
+            padding: 12px 15px;
+            border: 1px solid #e1e5ee;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(74, 111, 165, 0.25);
+        }
+        
+        .language-selector {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .translation-area {
+            min-height: 150px;
+            border-radius: 10px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border: 1px solid #e1e5ee;
+        }
+        
+        .loader {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .result-container {
+            display: none;
+            margin-top: 20px;
+        }
+        
+        .history-item {
+            border-left: 3px solid var(--primary-color);
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            background-color: white;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .history-item:hover {
+            background-color: #f1f5fd;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card">
+                    <div class="card-header text-center">
+                        <h1><i class="fas fa-language me-2"></i>AI Translator</h1>
+                        <p class="mb-0">Translate text instantly using advanced AI technology</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="sourceText" class="form-label fw-bold">Text to Translate</label>
+                                    <textarea class="form-control" id="sourceText" rows="5" placeholder="Enter text to translate...">Hello! How are you today? This is a demonstration of the AI translator application.</textarea>
+                                </div>
+                                
+                                <div class="language-selector">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <label for="sourceLang" class="form-label fw-bold">From Language</label>
+                                            <select class="form-select" id="sourceLang">
+                                                <option value="auto">Auto Detect</option>
+                                                <option value="en" selected>English</option>
+                                                <option value="es">Spanish</option>
+                                                <option value="fr">French</option>
+                                                <option value="de">German</option>
+                                                <option value="it">Italian</option>
+                                                <option value="pt">Portuguese</option>
+                                                <option value="ru">Russian</option>
+                                                <option value="ja">Japanese</option>
+                                                <option value="ko">Korean</option>
+                                                <option value="zh">Chinese</option>
+                                                <option value="ar">Arabic</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="targetLang" class="form-label fw-bold">To Language</label>
+                                            <select class="form-select" id="targetLang">
+                                                <option value="es">Spanish</option>
+                                                <option value="fr">French</option>
+                                                <option value="de">German</option>
+                                                <option value="it">Italian</option>
+                                                <option value="pt">Portuguese</option>
+                                                <option value="ru">Russian</option>
+                                                <option value="ja">Japanese</option>
+                                                <option value="ko">Korean</option>
+                                                <option value="zh">Chinese</option>
+                                                <option value="ar">Arabic</option>
+                                                <option value="en" selected>English</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-primary btn-lg" id="translateBtn">
+                                        <i class="fas fa-exchange-alt me-2"></i>Translate
+                                    </button>
+                                </div>
+                                
+                                <div class="loader" id="loader">
+                                    <div class="spinner"></div>
+                                    <p class="mt-2">Translating... Please wait</p>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label for="translatedText" class="form-label fw-bold">Translated Text</label>
+                                <div class="translation-area" id="translatedText">
+                                    <p class="text-muted">Your translation will appear here...</p>
+                                </div>
+                                
+                                <div class="mt-3">
+                                    <button class="btn btn-outline-secondary" id="copyBtn">
+                                        <i class="fas fa-copy me-1"></i>Copy Translation
+                                    </button>
+                                    <button class="btn btn-outline-secondary" id="speakBtn">
+                                        <i class="fas fa-volume-up me-1"></i>Speak Translation
+                                    </button>
+                                </div>
+                                
+                                <div class="mt-4">
+                                    <h5><i class="fas fa-history me-2"></i>Translation History</h5>
+                                    <div id="translationHistory">
+                                        <p class="text-muted">Your recent translations will appear here</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="result-container" id="resultContainer">
+                            <div class="mt-4 p-3 bg-light rounded">
+                                <h5><i class="fas fa-info-circle me-2"></i>Translation Details</h5>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p><strong>Source Language:</strong> <span id="detectedLang">Auto-detected</span></p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p><strong>Characters:</strong> <span id="charCount">0</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-md-4 mb-3">
+                        <div class="feature-card bg-white">
+                            <div class="feature-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <h5>Fast Translation</h5>
+                            <p class="text-muted">Get instant translations using advanced AI algorithms</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="feature-card bg-white">
+                            <div class="feature-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <h5>Multiple Languages</h5>
+                            <p class="text-muted">Translate between dozens of languages with high accuracy</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="feature-card bg-white">
+                            <div class="feature-icon">
+                                <i class="fas fa-history"></i>
+                            </div>
+                            <h5>Translation History</h5>
+                            <p class="text-muted">Keep track of your recent translations for quick access</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer">
+                    <p>AI Translator &copy; 2023 | Powered by Advanced Translation API</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const translateBtn = document.getElementById('translateBtn');
+            const sourceText = document.getElementById('sourceText');
+            const translatedText = document.getElementById('translatedText');
+            const sourceLang = document.getElementById('sourceLang');
+            const targetLang = document.getElementById('targetLang');
+            const loader = document.getElementById('loader');
+            const resultContainer = document.getElementById('resultContainer');
+            const copyBtn = document.getElementById('copyBtn');
+            const speakBtn = document.getElementById('speakBtn');
+            const detectedLang = document.getElementById('detectedLang');
+            const charCount = document.getElementById('charCount');
+            const translationHistory = document.getElementById('translationHistory');
+            
+            // Translation history array
+            let history = [];
+            
+            // Update character count
+            sourceText.addEventListener('input', function() {
+                charCount.textContent = sourceText.value.length;
+            });
+            
+            // Initialize character count
+            charCount.textContent = sourceText.value.length;
+            
+            // Translate button click event
+            translateBtn.addEventListener('click', function() {
+                const text = sourceText.value.trim();
+                const source = sourceLang.value;
+                const target = targetLang.value;
+                
+                if (!text) {
+                    alert('Please enter some text to translate.');
+                    return;
+                }
+                
+                // Show loader
+                loader.style.display = 'block';
+                translatedText.innerHTML = '<p class="text-muted">Translating...</p>';
+                
+                // Simulate API call with timeout
+                setTimeout(function() {
+                    // This is a mock translation - in a real app, this would be an API call
+                    const mockTranslation = generateMockTranslation(text, source, target);
+                    
+                    // Display translation
+                    translatedText.innerHTML = `<p>${mockTranslation}</p>`;
+                    
+                    // Show result container
+                    resultContainer.style.display = 'block';
+                    
+                    // Update detected language
+                    if (source === 'auto') {
+                        detectedLang.textContent = 'English (auto-detected)';
+                    } else {
+                        detectedLang.textContent = getLanguageName(source);
+                    }
+                    
+                    // Add to history
+                    addToHistory(text, mockTranslation, source, target);
+                    
+                    // Hide loader
+                    loader.style.display = 'none';
+                }, 1500);
+            });
+            
+            // Copy translation to clipboard
+            copyBtn.addEventListener('click', function() {
+                const textToCopy = translatedText.innerText;
+                
+                if (textToCopy && !textToCopy.includes('Your translation will appear here')) {
+                    navigator.clipboard.writeText(textToCopy)
+                        .then(() => {
+                            // Show temporary feedback
+                            const originalText = copyBtn.innerHTML;
+                            copyBtn.innerHTML = '<i class="fas fa-check me-1"></i>Copied!';
+                            setTimeout(() => {
+                                copyBtn.innerHTML = originalText;
+                            }, 2000);
+                        })
+                        .catch(err => {
+                            console.error('Failed to copy text: ', err);
+                            alert('Failed to copy text to clipboard');
+                        });
+                } else {
+                    alert('No translation to copy');
+                }
+            });
+            
+            // Speak translation
+            speakBtn.addEventListener('click', function() {
+                const textToSpeak = translatedText.innerText;
+                
+                if (textToSpeak && !textToSpeak.includes('Your translation will appear here')) {
+                    if ('speechSynthesis' in window) {
+                        const utterance = new SpeechSynthesisUtterance(textToSpeak);
+                        utterance.lang = targetLang.value;
+                        speechSynthesis.speak(utterance);
+                    } else {
+                        alert('Text-to-speech is not supported in your browser');
+                    }
+                } else {
+                    alert('No translation to speak');
+                }
+            });
+            
+            // Generate mock translation (in a real app, this would be an API call)
+            function generateMockTranslation(text, source, target) {
+                // Simple mock translations for demonstration
+                const translations = {
+                    'en-es': '¡Hola! ¿Cómo estás hoy? Esta es una demostración de la aplicación de traducción por IA.',
+                    'en-fr': 'Bonjour! Comment allez-vous aujourd\'hui? Ceci est une démonstration de l\'application de traduction IA.',
+                    'en-de': 'Hallo! Wie geht es dir heute? Dies ist eine Demonstration der KI-Übersetzungsanwendung.',
+                    'en-it': 'Ciao! Come stai oggi? Questa è una dimostrazione dell\'applicazione di traduzione AI.',
+                    'en-pt': 'Olá! Como você está hoje? Esta é uma demonstração do aplicativo de tradução por IA.',
+                    'en-ru': 'Привет! Как ты сегодня? Это демонстрация приложения для перевода с помощью ИИ.',
+                    'en-ja': 'こんにちは！今日はお元気ですか？これはAI翻訳アプリのデモンストレーションです。',
+                    'en-ko': '안녕하세요! 오늘 어떠세요? 이것은 AI 번역 애플리케이션의 데모입니다.',
+                    'en-zh': '你好！你今天好吗？这是AI翻译应用程序的演示。',
+                    'en-ar': 'مرحبا! كيف حالك اليوم؟ هذا عرض توضيحي لتطبيق الترجمة بالذكاء الاصطناعي.',
+                    'es-en': 'Hello! How are you today? This is a demonstration of the AI translator application.',
+                    'fr-en': 'Hello! How are you today? This is a demonstration of the AI translator application.',
+                    'de-en': 'Hello! How are you today? This is a demonstration of the AI translator application.',
+                    'it-en': 'Hello! How are you today? This is a demonstration of the AI translator application.',
+                    'pt-en': 'Hello! How are you today? This is a demonstration of the AI translator application.',
+                    'ru-en': 'Hello! How are you today? This is a demonstration of the AI translator application.',
+                    'ja-en': 'Hello! How are you today? This is a demonstration of the AI translator application.',
+                    'ko-en': 'Hello! How are you today? This is a demonstration of the AI translator application.',
+                    'zh-en': 'Hello! How are you today? This is a demonstration of the AI translator application.',
+                    'ar-en': 'Hello! How are you today? This is a demonstration of the AI translator application.'
+                };
+                
+                const key = `${source === 'auto' ? 'en' : source}-${target}`;
+                return translations[key] || `[Translation from ${getLanguageName(source)} to ${getLanguageName(target)}]: ${text}`;
+            }
+            
+            // Get language name from code
+            function getLanguageName(code) {
+                const languages = {
+                    'auto': 'Auto Detect',
+                    'en': 'English',
+                    'es': 'Spanish',
+                    'fr': 'French',
+                    'de': 'German',
+                    'it': 'Italian',
+                    'pt': 'Portuguese',
+                    'ru': 'Russian',
+                    'ja': 'Japanese',
+                    'ko': 'Korean',
+                    'zh': 'Chinese',
+                    'ar': 'Arabic'
+                };
+                
+                return languages[code] || code;
+            }
+            
+            // Add translation to history
+            function addToHistory(source, translation, sourceLangCode, targetLangCode) {
+                const historyItem = {
+                    source: source,
+                    translation: translation,
+                    sourceLang: sourceLangCode,
+                    targetLang: targetLangCode,
+                    timestamp: new Date().toLocaleTimeString()
+                };
+                
+                history.unshift(historyItem);
+                
+                // Keep only last 5 items
+                if (history.length > 5) {
+                    history = history.slice(0, 5);
+                }
+                
+                updateHistoryDisplay();
+            }
+            
+            // Update history display
+            function updateHistoryDisplay() {
+                if (history.length === 0) {
+                    translationHistory.innerHTML = '<p class="text-muted">Your recent translations will appear here</p>';
+                    return;
+                }
+                
+                let historyHTML = '';
+                
+                history.forEach(item => {
+                    historyHTML += `
+                        <div class="history-item">
+                            <div class="d-flex justify-content-between">
+                                <small class="text-muted">${getLanguageName(item.sourceLang)} → ${getLanguageName(item.targetLang)}</small>
+                                <small class="text-muted">${item.timestamp}</small>
+                            </div>
+                            <p class="mb-1">${item.source}</p>
+                            <p class="mb-0 text-primary">${item.translation}</p>
+                        </div>
+                    `;
+                });
+                
+                translationHistory.innerHTML = historyHTML;
+            }
+            
+            // Initialize with some history items for demo
+            addToHistory(
+                "Welcome to our translator app!", 
+                "¡Bienvenido a nuestra aplicación de traducción!", 
+                "en", 
+                "es"
+            );
+            
+            addToHistory(
+                "This is a sample translation", 
+                "Ceci est un exemple de traduction", 
+                "en", 
+                "fr"
+            );
+        });
+    </script>
+</body>
+</html>

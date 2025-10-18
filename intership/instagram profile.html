@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        :root {
+            --instagram-purple: #8a3ab9;
+            --instagram-pink: #e1306c;
+            --instagram-orange: #f77737;
+            --instagram-yellow: #fcaf45;
+            --instagram-blue: #405de6;
+            --instagram-dark: #262626;
+            --instagram-gray: #8e8e8e;
+            --instagram-light: #fafafa;
+            --instagram-border: #dbdbdb;
+        }
+
+        body {
+            background-color: var(--instagram-light);
+            color: var(--instagram-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 935px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            border-bottom: 1px solid var(--instagram-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-text {
+            background: linear-gradient(45deg, var(--instagram-purple), var(--instagram-pink), var(--instagram-orange), var(--instagram-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-left: 5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 22px;
+        }
+
+        nav ul li a {
+            color: var(--instagram-dark);
+            text-decoration: none;
+            font-size: 22px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--instagram-purple);
+        }
+
+        /* Profile Section */
+        .profile-section {
+            padding: 40px 0;
+        }
+
+        .profile-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .profile-image {
+            flex: 0 0 30%;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid transparent;
+            background: linear-gradient(45deg, var(--instagram-purple), var(--instagram-pink), var(--instagram-orange), var(--instagram-yellow)) border-box;
+            padding: 3px;
+        }
+
+        .profile-info {
+            flex: 0 0 70%;
+            padding: 0 20px;
+        }
+
+        .profile-stats {
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            margin-right: 40px;
+        }
+
+        .stat-number {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--instagram-gray);
+        }
+
+        .profile-bio h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .profile-bio p {
+            margin-bottom: 10px;
+            max-width: 450px;
+        }
+
+        .profile-actions {
+            margin-top: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--instagram-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #3a51d4;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--instagram-border);
+            color: var(--instagram-dark);
+            margin-left: 10px;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        /* Highlights */
+        .highlights {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--instagram-border);
+            margin-bottom: 30px;
+        }
+
+        .highlight-scroll {
+            display: flex;
+            overflow-x: auto;
+            padding: 10px 0;
+            gap: 20px;
+        }
+
+        .highlight-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .highlight-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 80px;
+        }
+
+        .highlight-circle {
+            width: 77px;
+            height: 77px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, var(--instagram-purple), var(--instagram-pink), var(--instagram-orange), var(--instagram-yellow));
+            margin-bottom: 8px;
+        }
+
+        .highlight-inner {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .highlight-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .highlight-name {
+            font-size: 13px;
+            color: var(--instagram-dark);
+            max-width: 74px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Gallery */
+        .gallery-section {
+            padding: 20px 0 50px;
+        }
+
+        .gallery-tabs {
+            display: flex;
+            justify-content: center;
+            border-top: 1px solid var(--instagram-border);
+            margin-bottom: 20px;
+        }
+
+        .gallery-tab {
+            padding: 16px 0;
+            margin: 0 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--instagram-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            border-top: 1px solid transparent;
+            margin-top: -1px;
+        }
+
+        .gallery-tab.active {
+            color: var(--instagram-dark);
+            border-top: 1px solid var(--instagram-dark);
+        }
+
+        .gallery-tab i {
+            margin-right: 6px;
+            font-size: 12px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-stats {
+            color: white;
+            display: flex;
+            gap: 20px;
+        }
+
+        .gallery-stat {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .gallery-stat i {
+            margin-right: 5px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            max-width: 935px;
+            width: 100%;
+            background-color: white;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+            max-height: 90vh;
+        }
+
+        .modal-image {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: black;
+        }
+
+        .modal-image img {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+        }
+
+        .modal-info {
+            flex: 0 0 340px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--instagram-border);
+            display: flex;
+            align-items: center;
+        }
+
+        .modal-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin-right: 12px;
+        }
+
+        .modal-username {
+            font-weight: 600;
+        }
+
+        .modal-close {
+            margin-left: auto;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--instagram-dark);
+        }
+
+        .modal-comments {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .comment {
+            display: flex;
+            margin-bottom: 16px;
+        }
+
+        .comment-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .comment-content {
+            flex: 1;
+        }
+
+        .comment-username {
+            font-weight: 600;
+            margin-right: 4px;
+        }
+
+        .comment-text {
+            margin-top: 4px;
+        }
+
+        .comment-actions {
+            display: flex;
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--instagram-gray);
+        }
+
+        .comment-action {
+            margin-right: 12px;
+            cursor: pointer;
+        }
+
+        .modal-actions {
+            padding: 16px;
+            border-top: 1px solid var(--instagram-border);
+        }
+
+        .action-buttons {
+            display: flex;
+            margin-bottom: 8px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            margin-right: 16px;
+            cursor: pointer;
+            color: var(--instagram-dark);
+        }
+
+        .action-btn:hover {
+            color: var(--instagram-gray);
+        }
+
+        .likes-count {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .post-time {
+            font-size: 10px;
+            color: var(--instagram-gray);
+            text-transform: uppercase;
+        }
+
+        /* Footer */
+        footer {
+            background-color: white;
+            border-top: 1px solid var(--instagram-border);
+            padding: 20px 0;
+            text-align: center;
+            color: var(--instagram-gray);
+            font-size: 12px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--instagram-gray);
+            text-decoration: none;
+            margin: 0 8px 8px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .profile-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-image, .profile-info {
+                flex: 1;
+                width: 100%;
+            }
+
+            .profile-stats {
+                justify-content: center;
+            }
+
+            .profile-bio p {
+                margin: 0 auto 10px;
+            }
+
+            .modal-content {
+                flex-direction: column;
+                max-height: 100vh;
+                height: 100%;
+                border-radius: 0;
+            }
+
+            .modal-image {
+                flex: 1;
+            }
+
+            .modal-info {
+                flex: 0 0 auto;
+                max-height: 50vh;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav ul li {
+                margin-left: 15px;
+            }
+
+            .stat {
+                margin-right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fab fa-instagram"></i>
+                    <span class="logo-text">Instagram</span>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="#"><i class="far fa-heart"></i></a></li>
+                        <li><a href="#"><i class="far fa-user"></i></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Profile Section -->
+    <section class="profile-section">
+        <div class="container">
+            <div class="profile-container">
+                <div class="profile-image">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Profile Picture" class="profile-img">
+                </div>
+                <div class="profile-info">
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <div class="stat-number">128</div>
+                            <div class="stat-label">Posts</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">1,284</div>
+                            <div class="stat-label">Followers</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">872</div>
+                            <div class="stat-label">Following</div>
+                        </div>
+                    </div>
+                    <div class="profile-bio">
+                        <h1>A_jhon</h1>
+                        <p>UI/UX Designer & Frontend Developer</p>
+                        <p>Creating beautiful digital experiences ✨</p>
+                        <p>📍 San Francisco, CA</p>
+                        <p>👉 www.alexmorgan.design</p>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn btn-primary">Follow</button>
+                        <button class="btn btn-outline">Message</button>
+                        <button class="btn btn-outline"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights -->
+    <section class="highlights">
+        <div class="container">
+            <div class="highlight-scroll">
+                <div class="highlight-item">
+                    <div class="highlight-circle">
+                        <div class="highlight-inner">
+                            <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Design">
+                        </div>
+                    </div>
+                    <div class="highlight-name">Design</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-circle">
+                        <div class="highlight-inner">
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Code">
+                        </div>
+                    </div>
+                    <div class="highlight-name">Code</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-circle">
+                        <div class="highlight-inner">
+                            <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Travel">
+                        </div>
+                    </div>
+                    <div class="highlight-name">Travel</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-circle">
+                        <div class="highlight-inner">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Portrait">
+                        </div>
+                    </div>
+                    <div class="highlight-name">Portrait</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-circle">
+                        <div class="highlight-inner">
+                            <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Nature">
+                        </div>
+                    </div>
+                    <div class="highlight-name">Nature</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="gallery-tabs">
+                <div class="gallery-tab active">
+                    <i class="fas fa-th"></i> Posts
+                </div>
+                <div class="gallery-tab">
+                    <i class="far fa-bookmark"></i> Saved
+                </div>
+                <div class="gallery-tab">
+                    <i class="far fa-user"></i> Tagged
+                </div>
+            </div>
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Gallery items will be added by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div class="modal" id="imageModal">
+        <div class="modal-content">
+            <div class="modal-image">
+                <img id="modalImg" src="" alt="Post Image">
+            </div>
+            <div class="modal-info">
+                <div class="modal-header">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Avatar" class="modal-avatar">
+                    <div class="modal-username">alexmorgan</div>
+                    <button class="modal-close" id="modalClose">&times;</button>
+                </div>
+                <div class="modal-comments">
+                    <div class="comment">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Avatar" class="comment-avatar">
+                        <div class="comment-content">
+                            <div>
+                                <span class="comment-username">alexmorgan</span>
+                                <span id="modalCaption">Beautiful sunset from my last hiking trip! #nature #sunset</span>
+                            </div>
+                            <div class="comment-actions">
+                                <span class="comment-action">2d</span>
+                                <span class="comment-action">Reply</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comment">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Avatar" class="comment-avatar">
+                        <div class="comment-content">
+                            <div>
+                                <span class="comment-username">sarahj</span>
+                                <span>Amazing shot! Where was this taken?</span>
+                            </div>
+                            <div class="comment-actions">
+                                <span class="comment-action">1d</span>
+                                <span class="comment-action">Reply</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comment">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Avatar" class="comment-avatar">
+                        <div class="comment-content">
+                            <div>
+                                <span class="comment-username">mike_t</span>
+                                <span>Love the colors in this one! 🔥</span>
+                            </div>
+                            <div class="comment-actions">
+                                <span class="comment-action">1d</span>
+                                <span class="comment-action">Reply</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <div class="action-buttons">
+                        <button class="action-btn"><i class="far fa-heart"></i></button>
+                        <button class="action-btn"><i class="far fa-comment"></i></button>
+                        <button class="action-btn"><i class="far fa-paper-plane"></i></button>
+                        <button class="action-btn" style="margin-left: auto;"><i class="far fa-bookmark"></i></button>
+                    </div>
+                    <div class="likes-count" id="modalLikes">248 likes</div>
+                    <div class="post-time" id="modalTime">2 DAYS AGO</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Blog</a>
+                <a href="#">Jobs</a>
+                <a href="#">Help</a>
+                <a href="#">API</a>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Top Accounts</a>
+                <a href="#">Hashtags</a>
+                <a href="#">Locations</a>
+            </div>
+            <div>© 2023 Instagram Portfolio</div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample gallery data
+        const galleryData = [
+            {
+                id: 1,
+                image: "https://images.unsplash.com/photo-1682687221038-404cb8830901?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                likes: 248,
+                comments: 32,
+                caption: "Beautiful sunset from my last hiking trip! #nature #sunset"
+            },
+            {
+                id: 2,
+                image: "https://images.unsplash.com/photo-1682687220492-6f0f6c132b06?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                likes: 187,
+                comments: 21,
+                caption: "New design project in progress ✨ #ui #ux #design"
+            },
+            {
+                id: 3,
+                image: "https://images.unsplash.com/photo-1682695794947-17061dc284dd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                likes: 312,
+                comments: 45,
+                caption: "Coffee and code ☕️ #developer #coding"
+            },
+            {
+                id: 4,
+                image: "https://images.unsplash.com/photo-1682687220509-61b8a906ca19?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                likes: 421,
+                comments: 56,
+                caption: "Exploring the city streets #urban #photography"
+            },
+            {
+                id: 5,
+                image: "https://images.unsplash.com/photo-1682687220923-c58b9a4592ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                likes: 156,
+                comments: 18,
+                caption: "Minimalist workspace setup #desk #productivity"
+            },
+            {
+                id: 6,
+                image: "https://images.unsplash.com/photo-1682687221248-3116ba6ab483?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                likes: 289,
+                comments: 39,
+                caption: "Weekend vibes 🌿 #nature #relax"
+            },
+            {
+                id: 7,
+                image: "https://images.unsplash.com/photo-1682695797221-8164ff1fafc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                likes: 334,
+                comments: 42,
+                caption: "New portfolio piece coming soon! #design #creative"
+            },
+            {
+                id: 8,
+                image: "https://images.unsplash.com/photo-1682687220063-4742bd7fd538?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                likes: 198,
+                comments: 27,
+                caption: "Colorful gradients experiment #art #design"
+            },
+            {
+                id: 9,
+                image: "https://images.unsplash.com/photo-1682687220198-88e9bdea9931?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                likes: 276,
+                comments: 33,
+                caption: "Morning routine 🌞 #fitness #health"
+            }
+        ];
+
+        // DOM Elements
+        const galleryGrid = document.getElementById('galleryGrid');
+        const imageModal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImg');
+        const modalCaption = document.getElementById('modalCaption');
+        const modalLikes = document.getElementById('modalLikes');
+        const modalTime = document.getElementById('modalTime');
+        const modalClose = document.getElementById('modalClose');
+
+        // Generate gallery items
+        function generateGallery() {
+            galleryGrid.innerHTML = '';
+            
+            galleryData.forEach(item => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.innerHTML = `
+                    <img src="${item.image}" alt="Gallery Image ${item.id}">
+                    <div class="gallery-overlay">
+                        <div class="gallery-stats">
+                            <div class="gallery-stat">
+                                <i class="fas fa-heart"></i> ${item.likes}
+                            </div>
+                            <div class="gallery-stat">
+                                <i class="fas fa-comment"></i> ${item.comments}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                galleryItem.addEventListener('click', () => openModal(item));
+                galleryGrid.appendChild(galleryItem);
+            });
+        }
+
+        // Open modal with image details
+        function openModal(item) {
+            modalImg.src = item.image;
+            modalCaption.textContent = item.caption;
+            modalLikes.textContent = `${item.likes} likes`;
+            
+            // Generate random time (1-7 days ago)
+            const daysAgo = Math.floor(Math.random() * 7) + 1;
+            modalTime.textContent = `${daysAgo} DAY${daysAgo > 1 ? 'S' : ''} AGO`;
+            
+            imageModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close modal
+        function closeModal() {
+            imageModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Event listeners
+        modalClose.addEventListener('click', closeModal);
+        imageModal.addEventListener('click', (e) => {
+            if (e.target === imageModal) {
+                closeModal();
+            }
+        });
+
+        // Tab functionality
+        const galleryTabs = document.querySelectorAll('.gallery-tab');
+        galleryTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                galleryTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // In a real app, you would filter content based on the tab
+                // For this demo, we'll just regenerate the same gallery
+                generateGallery();
+            });
+        });
+
+        // Initialize gallery
+        generateGallery();
+    </script>
+</body>
+</html>

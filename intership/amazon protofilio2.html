@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #131921;
+            --secondary: #232f3e;
+            --accent: #ff9900;
+            --light: #eaeded;
+            --dark: #131a22;
+            --gray: #cccccc;
+            --white: #ffffff;
+            --text-dark: #0f1111;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+        }
+
+        .logo img {
+            height: 30px;
+        }
+
+        .delivery-info {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        .delivery-info i {
+            margin-right: 5px;
+        }
+
+        .delivery-text p:first-child {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .delivery-text p:last-child {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .search-bar {
+            display: flex;
+            flex: 1;
+            max-width: 800px;
+            margin: 0 20px;
+        }
+
+        .search-select {
+            background-color: #f3f3f3;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            padding: 0 10px;
+            color: var(--text-dark);
+            font-size: 12px;
+            border-right: 1px solid #ddd;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            font-size: 15px;
+        }
+
+        .search-button {
+            background-color: var(--accent);
+            border: none;
+            padding: 0 15px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-action {
+            margin-left: 15px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        .header-action p:first-child {
+            font-size: 12px;
+        }
+
+        .header-action p:last-child {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .cart {
+            display: flex;
+            align-items: center;
+        }
+
+        .cart i {
+            font-size: 28px;
+            margin-right: 5px;
+        }
+
+        .cart-count {
+            color: var(--accent);
+            font-weight: 700;
+            position: relative;
+            top: -15px;
+            left: -10px;
+        }
+
+        .header-bottom {
+            background-color: var(--secondary);
+            padding: 10px 0;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-right: 20px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links i {
+            margin-right: 5px;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .hero-slider {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+
+        .hero-slide {
+            min-width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-controls {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            padding: 0 20px;
+        }
+
+        .hero-control {
+            background-color: rgba(0, 0, 0, 0.3);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 60px;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            margin: 0 5px;
+            cursor: pointer;
+        }
+
+        .indicator.active {
+            background-color: white;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 40px 0;
+        }
+
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            padding: 20px;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .product-image img {
+            max-width: 100%;
+            max-height: 180px;
+            object-fit: contain;
+        }
+
+        .product-title {
+            font-size: 16px;
+            margin-bottom: 10px;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .stars {
+            color: var(--accent);
+            margin-right: 5px;
+        }
+
+        .rating-count {
+            color: #007185;
+            font-size: 14px;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .current-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-right: 10px;
+        }
+
+        .original-price {
+            font-size: 14px;
+            color: var(--gray);
+            text-decoration: line-through;
+        }
+
+        .prime-badge {
+            color: #007185;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .prime-badge i {
+            color: var(--accent);
+            margin-right: 5px;
+        }
+
+        .add-to-cart {
+            background-color: var(--accent);
+            color: var(--text-dark);
+            border: none;
+            width: 100%;
+            padding: 8px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .add-to-cart:hover {
+            background-color: #ffb84d;
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 40px 0;
+            background-color: var(--white);
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            background-color: var(--white);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-image {
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .category-image img {
+            max-width: 100%;
+            max-height: 100px;
+            object-fit: contain;
+        }
+
+        .category-card h3 {
+            font-size: 16px;
+        }
+
+        /* Deals Section */
+        .deals {
+            padding: 40px 0;
+            background-color: var(--white);
+            margin-top: 20px;
+        }
+
+        .deal-banner {
+            background: linear-gradient(to right, #cc0c39, #e31837);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .deal-banner h2 {
+            margin-right: 15px;
+        }
+
+        .timer {
+            display: flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .timer span {
+            margin: 0 5px;
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 40px 0 20px;
+        }
+
+        .back-to-top {
+            background-color: var(--primary);
+            text-align: center;
+            padding: 15px 0;
+        }
+
+        .back-to-top a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin: 30px 0;
+        }
+
+        .footer-column h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #dddddd;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #3a4553;
+            color: #dddddd;
+            font-size: 14px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .header-top {
+                flex-wrap: wrap;
+            }
+            
+            .search-bar {
+                order: 3;
+                width: 100%;
+                margin: 10px 0;
+                max-width: 100%;
+            }
+            
+            .delivery-info {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero {
+                height: 300px;
+            }
+            
+            .category-grid, .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-action p {
+                display: none;
+            }
+            
+            .header-action p:last-child {
+                display: block;
+                font-size: 12px;
+            }
+            
+            .hero {
+                height: 200px;
+            }
+            
+            .category-grid, .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <img src="https://via.placeholder.com/100x30/131921/FFFFFF?text=AMAZON" alt="Amazon Logo">
+                </div>
+                
+                <div class="delivery-info">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div class="delivery-text">
+                        <p>Deliver to</p>
+                        <p>India</p>
+                    </div>
+                </div>
+                
+                <div class="search-bar">
+                    <select class="search-select">
+                        <option>All</option>
+                        <option>Electronics</option>
+                        <option>Fashion</option>
+                        <option>Home</option>
+                    </select>
+                    <input type="text" class="search-input" placeholder="Search Amazon">
+                    <button class="search-button">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="header-action">
+                        <p>Hello, Sign in</p>
+                        <p>Account & Lists</p>
+                    </div>
+                    
+                    <div class="header-action">
+                        <p>Returns</p>
+                        <p>& Orders</p>
+                    </div>
+                    
+                    <div class="header-action cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Cart</p>
+                        <span class="cart-count">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="header-bottom">
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <ul class="nav-links">
+                    <li><a href="#"><i class="fas fa-bars"></i> All</a></li>
+                    <li><a href="#">Today's Deals</a></li>
+                    <li><a href="#">Customer Service</a></li>
+                    <li><a href="#">Registry</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                    <li><a href="#">Sell</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-slider">
+            <div class="hero-slide" style="background-image: url('https://via.placeholder.com/1500x400/232F3E/FFFFFF?text=Amazon+Prime+Day+Deals');"></div>
+            <div class="hero-slide" style="background-image: url('https://via.placeholder.com/1500x400/146EB4/FFFFFF?text=Electronics+Sale');"></div>
+            <div class="hero-slide" style="background-image: url('https://via.placeholder.com/1500x400/232F3E/FFFFFF?text=Summer+Essentials');"></div>
+        </div>
+        
+        <div class="hero-controls">
+            <button class="hero-control prev"><i class="fas fa-chevron-left"></i></button>
+            <button class="hero-control next"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        
+        <div class="hero-indicators">
+            <div class="indicator active"></div>
+            <div class="indicator"></div>
+            <div class="indicator"></div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/200x200/FFFFFF/0F1111?text=Echo+Dot" alt="Echo Dot">
+                    </div>
+                    <h3 class="product-title">All-new Echo Dot (4th Gen) | Smart speaker with Alexa | Charcoal</h3>
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="rating-count">74,293</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">$39.99</span>
+                        <span class="original-price">$49.99</span>
+                    </div>
+                    <div class="prime-badge">
+                        <i class="fas fa-shipping-fast"></i>
+                        FREE delivery
+                    </div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/200x200/FFFFFF/0F1111?text=Kindle" alt="Kindle">
+                    </div>
+                    <h3 class="product-title">All-new Kindle Paperwhite | 8 GB | Now with a 6.8" display</h3>
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="rating-count">52,847</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">$139.99</span>
+                    </div>
+                    <div class="prime-badge">
+                        <i class="fas fa-shipping-fast"></i>
+                        FREE delivery
+                    </div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/200x200/FFFFFF/0F1111?text=Fire+TV" alt="Fire TV">
+                    </div>
+                    <h3 class="product-title">Amazon Fire TV 50" 4-Series 4K UHD smart TV</h3>
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span class="rating-count">32,156</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">$369.99</span>
+                        <span class="original-price">$449.99</span>
+                    </div>
+                    <div class="prime-badge">
+                        <i class="fas fa-shipping-fast"></i>
+                        FREE delivery
+                    </div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/200x200/FFFFFF/0F1111?text=Bluetooth+Speaker" alt="Bluetooth Speaker">
+                    </div>
+                    <h3 class="product-title">JBL Flip 5 Waterproof Portable Bluetooth Speaker</h3>
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="rating-count">28,431</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">$119.95</span>
+                        <span class="original-price">$129.95</span>
+                    </div>
+                    <div class="prime-badge">
+                        <i class="fas fa-shipping-fast"></i>
+                        FREE delivery
+                    </div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="https://via.placeholder.com/150x150/FFFFFF/0F1111?text=Electronics" alt="Electronics">
+                    </div>
+                    <h3>Electronics</h3>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="https://via.placeholder.com/150x150/FFFFFF/0F1111?text=Computers" alt="Computers">
+                    </div>
+                    <h3>Computers</h3>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="https://via.placeholder.com/150x150/FFFFFF/0F1111?text=Smart+Home" alt="Smart Home">
+                    </div>
+                    <h3>Smart Home</h3>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="https://via.placeholder.com/150x150/FFFFFF/0F1111?text=Arts+%26+Crafts" alt="Arts & Crafts">
+                    </div>
+                    <h3>Arts & Crafts</h3>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="https://via.placeholder.com/150x150/FFFFFF/0F1111?text=Beauty" alt="Beauty">
+                    </div>
+                    <h3>Beauty & Personal Care</h3>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="https://via.placeholder.com/150x150/FFFFFF/0F1111?text=Fashion" alt="Fashion">
+                    </div>
+                    <h3>Fashion</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deals Section -->
+    <section class="deals">
+        <div class="container">
+            <div class="deal-banner">
+                <h2>Today's Deals</h2>
+                <div class="timer">
+                    <span>Ending in:</span>
+                    <span id="hours">12</span>h <span id="minutes">45</span>m <span id="seconds">30</span>s
+                </div>
+            </div>
+            
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/200x200/FFFFFF/0F1111?text=Wireless+Earbuds" alt="Wireless Earbuds">
+                    </div>
+                    <h3 class="product-title">Wireless Earbuds, Bluetooth 5.0 Headphones</h3>
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span class="rating-count">12,543</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">$29.99</span>
+                        <span class="original-price">$59.99</span>
+                    </div>
+                    <div class="prime-badge">
+                        <i class="fas fa-shipping-fast"></i>
+                        FREE delivery
+                    </div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/200x200/FFFFFF/0F1111?text=Smart+Watch" alt="Smart Watch">
+                    </div>
+                    <h3 class="product-title">Smart Watch with Heart Rate Monitor, Fitness Tracker</h3>
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span class="rating-count">8,762</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">$49.99</span>
+                        <span class="original-price">$79.99</span>
+                    </div>
+                    <div class="prime-badge">
+                        <i class="fas fa-shipping-fast"></i>
+                        FREE delivery
+                    </div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/200x200/FFFFFF/0F1111?text=Tablet" alt="Tablet">
+                    </div>
+                    <h3 class="product-title">Fire HD 10 tablet, 10.1" vibrant Full HD screen</h3>
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span class="rating-count">15,328</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">$94.99</span>
+                        <span class="original-price">$149.99</span>
+                    </div>
+                    <div class="prime-badge">
+                        <i class="fas fa-shipping-fast"></i>
+                        FREE delivery
+                    </div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/200x200/FFFFFF/0F1111?text=Gaming+Headset" alt="Gaming Headset">
+                    </div>
+                    <h3 class="product-title">Gaming Headset with Microphone, Surround Sound</h3>
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="rating-count">6,421</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">$39.99</span>
+                        <span class="original-price">$69.99</span>
+                    </div>
+                    <div class="prime-badge">
+                        <i class="fas fa-shipping-fast"></i>
+                        FREE delivery
+                    </div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="back-to-top">
+            <a href="#">Back to top</a>
+        </div>
+        
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Get to Know Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">About Amazon</a></li>
+                        <li><a href="#">Investor Relations</a></li>
+                        <li><a href="#">Amazon Devices</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Make Money with Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Sell products on Amazon</a></li>
+                        <li><a href="#">Sell on Amazon Business</a></li>
+                        <li><a href="#">Sell apps on Amazon</a></li>
+                        <li><a href="#">Become an Affiliate</a></li>
+                        <li><a href="#">Advertise Your Products</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Amazon Payment Products</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Amazon Business Card</a></li>
+                        <li><a href="#">Shop with Points</a></li>
+                        <li><a href="#">Reload Your Balance</a></li>
+                        <li><a href="#">Amazon Currency Converter</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Let Us Help You</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Amazon and COVID-19</a></li>
+                        <li><a href="#">Your Account</a></li>
+                        <li><a href="#">Your Orders</a></li>
+                        <li><a href="#">Shipping Rates & Policies</a></li>
+                        <li><a href="#">Returns & Replacements</a></li>
+                        <li><a href="#">Help</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 1996-2023, Amazon.com, Inc. or its affiliates</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Hero Slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const indicators = document.querySelectorAll('.indicator');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            if (index >= totalSlides) currentSlide = 0;
+            else if (index < 0) currentSlide = totalSlides - 1;
+            else currentSlide = index;
+            
+            document.querySelector('.hero-slider').style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Update indicators
+            indicators.forEach((indicator, i) => {
+                indicator.classList.toggle('active', i === currentSlide);
+            });
+        }
+
+        document.querySelector('.prev').addEventListener('click', () => {
+            showSlide(currentSlide - 1);
+        });
+
+        document.querySelector('.next').addEventListener('click', () => {
+            showSlide(currentSlide + 1);
+        });
+
+        // Auto slide
+        setInterval(() => {
+            showSlide(currentSlide + 1);
+        }, 5000);
+
+        // Add to Cart Functionality
+        let cartCount = 0;
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const productTitle = this.closest('.product-card').querySelector('.product-title').textContent;
+                alert(`Added to cart: ${productTitle}`);
+                
+                // Update cart count
+                cartCount++;
+                document.querySelector('.cart-count').textContent = cartCount;
+                
+                // Animation effect
+                this.textContent = 'Added!';
+                this.style.backgroundColor = '#388e3c';
+                
+                setTimeout(() => {
+                    this.textContent = 'Add to Cart';
+                    this.style.backgroundColor = '';
+                }, 1500);
+            });
+        });
+
+        // Search Functionality
+        document.querySelector('.search-button').addEventListener('click', function() {
+            const searchTerm = document.querySelector('.search-input').value;
+            if(searchTerm.trim() !== '') {
+                alert(`Searching for: ${searchTerm}`);
+            }
+        });
+
+        // Countdown Timer
+        function updateTimer() {
+            const hoursElement = document.getElementById('hours');
+            const minutesElement = document.getElementById('minutes');
+            const secondsElement = document.getElementById('seconds');
+            
+            let hours = parseInt(hoursElement.textContent);
+            let minutes = parseInt(minutesElement.textContent);
+            let seconds = parseInt(secondsElement.textContent);
+            
+            seconds--;
+            
+            if (seconds < 0) {
+                seconds = 59;
+                minutes--;
+                
+                if (minutes < 0) {
+                    minutes = 59;
+                    hours--;
+                    
+                    if (hours < 0) {
+                        hours = 23;
+                        minutes = 59;
+                        seconds = 59;
+                    }
+                }
+            }
+            
+            hoursElement.textContent = hours.toString().padStart(2, '0');
+            minutesElement.textContent = minutes.toString().padStart(2, '0');
+            secondsElement.textContent = seconds.toString().padStart(2, '0');
+        }
+
+        setInterval(updateTimer, 1000);
+
+        // Back to Top
+        document.querySelector('.back-to-top a').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
